@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+
+  /* Chai palette */
+  --color-chai-50: #fdf8f1;
+  --color-chai-100: #f8ecd9;
+  --color-chai-200: #efd5ad;
+  --color-chai-400: #d9a05b;
+  --color-chai-600: #a8652a;
+  --color-chai-800: #5e3818;
+  --color-chai-950: #2a170a;
+  --color-kulhad: #b5523b;
+}
+
+/* Lenis smooth scroll — recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  @apply bg-chai-50 text-chai-950 font-sans antialiased;
+}
