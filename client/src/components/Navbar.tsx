@@ -36,6 +36,14 @@ export function Navbar() {
               </NavLink>
             </li>
           ))}
+          <li className="ml-2">
+            <NavLink
+              to="/login"
+              className="block rounded-full bg-chai-800 px-4 py-2 text-sm font-medium text-chai-50 transition-colors hover:bg-chai-950"
+            >
+              Login
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </header>

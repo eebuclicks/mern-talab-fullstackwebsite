@@ -1,8 +1,21 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
+  /* Inter has no Devanagari, so Hindi glyphs fall through to Mukta */
+  --font-sans: 'Inter', 'Mukta', system-ui, sans-serif;
   --font-display: 'Fraunces', Georgia, serif;
+  --font-signboard: 'Yatra One', 'Mukta', serif;
+  --font-shayari: 'Tiro Devanagari Hindi', 'Mukta', serif;
+  --font-nastaliq: 'Noto Nastaliq Urdu', serif;
+
+  /* Cutting Chai: warm paper, milk, brewed decoction, chai, clay */
+  --color-paper: #f4ecdc;
+  --color-paper-edge: #e0d3bb;
+  --color-paper-ink: #6b5a4c;
+  --color-milk: #fffdf8;
+  --color-decoction: #2b1810;
+  --color-chai: #c58f5a;
+  --color-clay: #a3402a;
 
   /* Chai palette */
   --color-chai-50: #fdf8f1;
@@ -13,6 +26,9 @@
   --color-chai-800: #5e3818;
   --color-chai-950: #2a170a;
   --color-kulhad: #b5523b;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 /* Lenis smooth scroll — recommended base styles */
@@ -29,4 +45,9 @@ html.lenis body {
 
 body {
   @apply bg-chai-50 text-chai-950 font-sans antialiased;
+}
+
+::selection {
+  background: rgb(197 143 90 / 0.4);
+  color: var(--color-decoction);
 }
