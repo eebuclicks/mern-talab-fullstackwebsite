@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { AuthField, PasswordToggle, primaryButton, secondaryButton } from '@/components/auth/AuthField'
 import { CigaretteLoader } from '@/components/auth/CigaretteLoader'
 import { fakeLogin } from '@/lib/auth'
+import { useAuthStore } from '@/store/useAuthStore'
 import { useGlassStore } from '@/store/useGlassStore'
 
 type Errors = { email?: string; password?: string; form?: string }
@@ -13,6 +14,8 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/
 
 export default function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const signIn = useAuthStore((s) => s.signIn)
   const { setLevel, setFogged, spill, succeed } = useGlassStore()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -44,10 +47,15 @@ export default function Login() {
     setErrors({})
     setStatus('pending')
     try {
-      await fakeLogin(email, password)
+      const user = await fakeLogin(email, password)
       setStatus('success')
       succeed()
-      setTimeout(() => navigate('/'), 1400)
+      // Let the glass finish filling, then enter (back to where they were headed, if anywhere)
+      const from = (location.state as { from?: string } | null)?.from ?? '/'
+      setTimeout(() => {
+        signIn(user)
+        navigate(from, { replace: true })
+      }, 1400)
     } catch (err) {
       setStatus('idle')
       fail({ form: (err as Error).message })

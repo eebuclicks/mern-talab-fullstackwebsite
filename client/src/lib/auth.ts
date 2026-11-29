@@ -15,7 +15,13 @@ export async function fakeLogin(email: string, password: string) {
   if (password.toLowerCase().includes('galat')) {
     throw new Error("Chai's gone cold — wrong password.")
   }
-  return { email }
+  // No real accounts yet: derive a display name from the email
+  const name = email
+    .split('@')[0]
+    .replace(/[\d._-]+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+  return { name, email }
 }
 
 export async function fakeSignup(data: SignupData) {

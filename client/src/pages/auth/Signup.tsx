@@ -5,6 +5,7 @@ import { AuthField, PasswordToggle, primaryButton, secondaryButton } from '@/com
 import { CigaretteLoader } from '@/components/auth/CigaretteLoader'
 import { fakeSignup } from '@/lib/auth'
 import { passwordScore } from '@/lib/passwordStrength'
+import { useAuthStore, type User } from '@/store/useAuthStore'
 import { useGlassStore } from '@/store/useGlassStore'
 
 type Errors = { name?: string; email?: string; password?: string }
@@ -14,6 +15,7 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/
 
 export default function Signup() {
   const navigate = useNavigate()
+  const signIn = useAuthStore((s) => s.signIn)
   const { setLevel, setFogged, spill, succeed } = useGlassStore()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -22,6 +24,8 @@ export default function Signup() {
   const [errors, setErrors] = useState<Errors>({})
   const [shake, setShake] = useState(0)
   const [status, setStatus] = useState<Status>('idle')
+  // Held until they leave the welcome screen; signing in earlier would redirect past it
+  const [user, setUser] = useState<User | null>(null)
 
   // A third per field; the password's third fills with its strength
   useEffect(() => {
@@ -46,7 +50,8 @@ export default function Signup() {
 
     setErrors({})
     setStatus('pending')
-    await fakeSignup({ name: name.trim(), email, password })
+    const created = await fakeSignup({ name: name.trim(), email, password })
+    setUser(created)
     setStatus('done')
     succeed()
   }
@@ -61,7 +66,10 @@ export default function Signup() {
       >
         <h1 className="bg-paper px-3 text-xl font-semibold">Welcome, {name.trim().split(' ')[0]}</h1>
         <p className="bg-paper px-3 text-[15px] text-paper-ink">Your first chai is on us. Now find your group, or start one.</p>
-        <button type="button" className={`${primaryButton} mt-4`} onClick={() => navigate('/')}>
+        <button type="button" className={`${primaryButton} mt-4`} onClick={() => {
+            if (user) signIn(user)
+            navigate('/', { replace: true })
+          }}>
           Find your group
         </button>
       </motion.div>
